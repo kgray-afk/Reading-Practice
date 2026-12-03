@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ILEARN Reading Practice — Main Idea</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef1f5;color:#222}
+  header{height:64px;background:#fff;border-bottom:1px solid #cfd5dc;display:flex;align-items:center;padding:0 20px;gap:18px}
+  .logo{font-weight:800;color:#17365d;font-size:20px}
+  .sub{font-size:14px;color:#5b6570}
+  .tools{margin-left:auto;display:flex;gap:7px}
+  button{font:inherit}
+  .tool{border:1px solid #b8c0c9;background:#fff;border-radius:5px;padding:7px 11px;cursor:pointer}
+  .tool:hover{background:#f4f6f8}
+  .bar{height:46px;background:#17365d;color:#fff;display:flex;align-items:center;padding:0 22px;font-size:14px}
+  .bar .title{font-weight:700}
+  .bar .progress{margin-left:auto}
+  main{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 110px);min-height:620px}
+  section{min-width:0;background:#fff}
+  .passage{border-right:2px solid #b8c0c9;display:flex;flex-direction:column}
+  .question{display:flex;flex-direction:column}
+  .panelhead{padding:16px 20px;border-bottom:1px solid #d9dde2;background:#f8f9fa}
+  .panelhead h2{font-size:18px;margin:0 0 4px;color:#17365d}
+  .panelhead p{margin:0;font-size:13px;color:#5d6670}
+  .scroll{overflow:auto;padding:24px 30px;line-height:1.65;font-size:17px;flex:1}
+  .scroll p{margin:0 0 20px}
+  .scroll h3{font-size:22px;color:#17365d;margin:0 0 18px}
+  .questionbody{padding:25px 30px;overflow:auto;flex:1}
+  .qnum{font-size:14px;color:#5b6570;font-weight:700;margin-bottom:12px}
+  .prompt{font-size:20px;line-height:1.45;font-weight:700;margin-bottom:22px}
+  .choice{display:flex;align-items:flex-start;gap:12px;border:1px solid #bfc6ce;border-radius:7px;padding:13px 14px;margin:10px 0;cursor:pointer;background:#fff}
+  .choice:hover{background:#f7f9fb}
+  .choice.selected{border:2px solid #17365d;background:#eef5ff}
+  .choice input{margin-top:4px}
+  .choice span{line-height:1.45}
+  .nav{border-top:1px solid #d9dde2;padding:14px 20px;display:flex;align-items:center;gap:10px;background:#fff}
+  .nav button{border:1px solid #8f98a2;background:#fff;border-radius:5px;padding:9px 16px;cursor:pointer}
+  .nav .next{background:#17365d;color:#fff;border-color:#17365d;margin-left:auto}
+  .nav button:disabled{opacity:.45;cursor:not-allowed}
+  .status{font-size:13px;color:#5d6670}
+  .flag{margin-left:auto}
+  .flag.active{background:#fff3cd;border-color:#d9b44a}
+  .result{display:none;padding:28px 32px;overflow:auto}
+  .result h2{color:#17365d}
+  .score{font-size:28px;font-weight:800;margin:18px 0}
+  .review{border-top:1px solid #ddd;padding:14px 0}
+  .correct{color:#1d6b3b;font-weight:700}
+  .wrong{color:#a32929;font-weight:700}
+  .highlighted{background:#fff29a}
+  .instructions{font-size:13px;color:#59636e;margin-top:8px}
+  @media(max-width:850px){
+    main{grid-template-columns:1fr;height:auto}
+    .passage{border-right:0;border-bottom:2px solid #b8c0c9;height:55vh}
+    .question{height:55vh}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ILEARN Reading Practice</div>
+  <div class="sub">Grade 3 • Main Idea & Key Details</div>
+  <div class="tools">
+    <button class="tool" onclick="zoom(-1)">A−</button>
+    <button class="tool" onclick="zoom(1)">A+</button>
+    <button class="tool" onclick="resetZoom()">Reset</button>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="title">Practice Test</div>
+  <div class="progress" id="progress">Question 1 of 6</div>
+</div>
+
+<main>
+<section class="passage">
+  <div class="panelhead">
+    <h2>Read the passage.</h2>
+    <p>Scroll through the passage as you read. Use the questions on the right to show what you understand.</p>
+  </div>
+  <div class="scroll" id="passage">
+    <h3>Why Bees Matter</h3>
+    <p><strong>1.</strong> On a warm spring day, a bee may seem like a tiny insect with a very big job. Bees fly from flower to flower collecting nectar and pollen. As they move, pollen can stick to their bodies and then be carried to another flower. This helps many plants make seeds and grow new fruit.</p>
+    <p><strong>2.</strong> Bees are important to more than just flowers. Many foods people enjoy depend on plants that are pollinated by bees and other pollinators. Apples, pumpkins, strawberries, and some nuts are examples. Without enough pollinators, farmers could have a harder time growing some of these foods.</p>
+    <p><strong>3.</strong> Bees also need healthy places to live. They need flowers that provide food, clean water, and safe spaces for their colonies. People can help by planting a variety of flowers, avoiding unnecessary harm to bees, and leaving some natural areas for pollinators.</p>
+    <p><strong>4.</strong> Even though bees are small, their work has a big effect. By moving pollen from flower to flower, they help plants reproduce and support many foods people eat. Protecting bees and other pollinators helps keep gardens, farms, and natural areas healthy.</p>
+    <p><strong>Think like a reader:</strong> As you read, ask yourself: <em>What is this passage mostly teaching me?</em> Which details help explain that big idea?</p>
+    <p class="instructions">Tip: You can scroll this passage independently from the questions.</p>
+  </div>
+</section>
+
+<section class="question">
+  <div class="panelhead">
+    <h2>Questions</h2>
+    <p>Select the best answer for each question.</p>
+  </div>
+  <div class="questionbody" id="questionbody"></div>
+  <div class="result" id="result"></div>
+  <div class="nav">
+    <button id="prev" onclick="move(-1)">Previous</button>
+    <span class="status" id="status">Not answered</span>
+    <button class="tool flag" id="flag" onclick="toggleFlag()">⚑ Mark for Review</button>
+    <button class="next" id="next" onclick="move(1)">Next</button>
+  </div>
+</section>
+</main>
+
+<script>
+const questions=[
+{p:"What is the main idea of the passage?",c:[
+"Bees are small insects that live in colonies.",
+"Bees are important because they help plants grow and support many foods people eat.",
+"People can grow flowers in their gardens to attract bees.",
+"Farmers grow apples, pumpkins, and strawberries."],a:1},
+{p:"Which detail from paragraph 1 best supports the main idea?",c:[
+"Bees fly from flower to flower collecting nectar and pollen.",
+"Bees can be found on warm spring days.",
+"Pollen can stick to a bee's body.",
+"Some bees live together in colonies."],a:0},
+{p:"Why are bees important to farmers, according to paragraph 2?",c:[
+"Bees keep farms warm in the spring.",
+"Bees help farmers sell more honey.",
+"Bees pollinate plants that produce some foods people eat.",
+"Bees protect apples and pumpkins from insects."],a:2},
+{p:"What is one way people can help bees, according to paragraph 3?",c:[
+"Move bee colonies to farms.",
+"Plant a variety of flowers.",
+"Pick flowers before bees reach them.",
+"Give bees more fruit to eat."],a:1},
+{p:"How does paragraph 4 support the main idea of the passage?",c:[
+"It explains that bees are dangerous when they are near people.",
+"It lists several kinds of bees that live in natural areas.",
+"It explains how bees' work affects plants, food, and healthy natural areas.",
+"It describes what bees do during the winter."],a:2},
+{p:"Which sentence best explains why protecting bees matters?",c:[
+"Bees are tiny insects with a big job.",
+"Bees need flowers, clean water, and safe places.",
+"Protecting bees helps keep gardens, farms, and natural areas healthy.",
+"People enjoy many foods that come from plants."],a:2}
+];
+let i=0, answers=Array(questions.length).fill(null), flags=Array(questions.length).fill(false), fs=16;
+function render(){
+ const q=questions[i];
+ document.getElementById('progress').textContent=`Question ${i+1} of ${questions.length}`;
+ const body=document.getElementById('questionbody');
+ body.style.display='block'; document.getElementById('result').style.display='none';
+ body.innerHTML=`<div class="qnum">Question ${i+1}</div><div class="prompt">${q.p}</div>`+
+ q.c.map((x,j)=>`<label class="choice ${answers[i]===j?'selected':''}">
+ <input type="radio" name="q" ${answers[i]===j?'checked':''} onchange="choose(${j})">
+ <span><strong>${String.fromCharCode(65+j)}.</strong> ${x}</span></label>`).join('');
+ document.getElementById('prev').disabled=i===0;
+ document.getElementById('next').textContent=i===questions.length-1?'Submit':'Next';
+ document.getElementById('status').textContent=answers[i]===null?'Not answered':'Answer selected';
+ document.getElementById('flag').classList.toggle('active',flags[i]);
+ document.getElementById('flag').textContent=flags[i]?'⚑ Marked for Review':'⚑ Mark for Review';
+}
+function choose(j){answers[i]=j;render()}
+function move(d){
+ if(d===1 && i===questions.length-1){submit();return}
+ i=Math.max(0,Math.min(questions.length-1,i+d));render();
+}
+function toggleFlag(){flags[i]=!flags[i];render()}
+function submit(){
+ let score=answers.reduce((s,x,k)=>s+(x===questions[k].a?1:0),0);
+ document.getElementById('questionbody').style.display='none';
+ const r=document.getElementById('result'); r.style.display='block';
+ r.innerHTML=`<h2>Practice Complete!</h2><div class="score">${score} / ${questions.length} correct</div>
+ <p>${score>=5?'Great job! You showed strong understanding of the passage.':score>=3?'Nice work! Review the questions you missed and go back to the passage for evidence.':'Keep practicing! Go back to the passage and look for details that support each answer.'}</p>
+ ${questions.map((q,k)=>`<div class="review"><strong>Question ${k+1}</strong> — ${q.p}<br>
+ <span class="${answers[k]===q.a?'correct':'wrong'}">${answers[k]===q.a?'✓ Correct':'✗ Review this question'}</span>
+ <div>Your answer: ${answers[k]===null?'No answer':String.fromCharCode(65+answers[k])+'. '+q.c[answers[k]]}</div>
+ <div>Correct answer: ${String.fromCharCode(65+q.a)}. ${q.c[q.a]}</div></div>`).join('')}`;
+ document.getElementById('next').disabled=true;
+ document.getElementById('prev').disabled=true;
+ document.getElementById('flag').disabled=true;
+ document.getElementById('status').textContent='Submitted';
+}
+function zoom(d){fs=Math.max(12,Math.min(24,fs+d*1));document.getElementById('passage').style.fontSize=fs+'px';}
+function resetZoom(){fs=16;document.getElementById('passage').style.fontSize=fs+'px'}
+render();
+</script>
+</body>
+</html>
